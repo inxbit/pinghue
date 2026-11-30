@@ -48,8 +48,9 @@ it.
 
 Limits:
 
-- Auto-merge does not update a branch that falls behind `main`, and
-  `update-branch` would create unsigned commits. The two Dependabot ecosystems
+- Auto-merge does not update a branch that falls behind `main`. A branch
+  update pushed with the workflow token would not start CI, so Dependabot does
+  the rebase. The two Dependabot ecosystems
   are scheduled on different days so their pull requests rarely overlap.
   `.github/workflows/dependabot-rebase.yml` runs hourly and comments
   `@dependabot rebase` on armed Dependabot pull requests that are behind,
