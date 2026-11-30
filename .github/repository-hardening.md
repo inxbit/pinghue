@@ -54,8 +54,11 @@ Limits:
   are scheduled on different days so their pull requests rarely overlap.
   `.github/workflows/dependabot-rebase.yml` runs hourly and comments
   `@dependabot rebase` on armed Dependabot pull requests that are behind,
-  once per head commit. If Dependabot ignores the bot's comment, post it by
-  hand.
+  once per head commit. Dependabot only obeys users with push access, so the
+  comment is posted with the owner's fine-grained token in the
+  `DEPENDABOT_REBASE_TOKEN` Actions secret (Pull requests: read and write).
+  When the token expires the job fails until it is replaced; meanwhile post
+  the comment by hand.
 - Merges made this way are attributed to `github-actions[bot]`, so they do not
   start `push` workflows: CI does not rerun on `main` after them. The strict
   checks already ran on the same tree.
